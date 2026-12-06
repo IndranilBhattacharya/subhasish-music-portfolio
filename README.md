@@ -1,34 +1,62 @@
-This is a [Next.js](https://nextjs.org/) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+<p align="center">
+  <a href="https://subhasishmusic.com/">
+    <img src="assets/icons/subhasish_logo_s.png" alt="Subhasish Music logo" width="96" />
+  </a>
+</p>
 
-## Getting Started
+<h1 align="center">Subhasish Music</h1>
 
-First, run the development server:
+<p align="center">
+  <strong>Music that keeps you in Loop</strong><br />
+  The official portfolio of Subhasish Chakraborty &middot; Producer, Composer &amp; Singer
+</p>
+
+<p align="center">
+  <a href="https://subhasishmusic.com/"><strong>Official website</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://subhasishmusic.com/#my-songs"><strong>Listen to releases</strong></a>
+  &nbsp;&middot;&nbsp;
+  <a href="https://subhasishmusic.com/samples-store"><strong>Sample store</strong></a>
+</p>
+
+---
+
+## About the project
+
+Subhasish Music brings together original releases, artist collaborations, and production resources. The portfolio features recent YouTube releases and links to streaming platforms including Spotify and Apple Music. The sample store offers free and paid downloads for music producers.
+
+## Built with
+
+| Area | Technologies |
+| :--- | :--- |
+| Website | Next.js, React, TypeScript, Tailwind CSS |
+| Animation and 3D | Framer Motion, GSAP, Three.js |
+| Release feed | YouTube Data API |
+| Sample store | Supabase, Razorpay, Resend |
+
+## Run locally
+
+Use Node.js 24 and npm. From the repository root, run the following commands.
 
 ```bash
+npm ci
 npm run dev
-# or
-yarn dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [localhost:3000](http://localhost:3000) to view the portfolio. Use `npm run lint` for lint checks and `npm run build` to create a production build.
 
-You can start editing the page by modifying `pages/index.tsx`. The page auto-updates as you edit the file.
+The YouTube release feed uses `NEXT_PUBLIC_GOOGLE_CLOUD_API_KEY` and `NEXT_PUBLIC_YT_CHANNEL_ID` in `.env.local`. The sample store requires a Supabase project set up with the [database schema](supabase/schema.sql). Payment and email delivery use Razorpay and Resend credentials.
 
-[API routes](https://nextjs.org/docs/api-routes/introduction) can be accessed on [http://localhost:3000/api/hello](http://localhost:3000/api/hello). This endpoint can be edited in `pages/api/hello.ts`.
+## Project layout
 
-The `pages/api` directory is mapped to `/api/*`. Files in this directory are treated as [API routes](https://nextjs.org/docs/api-routes/introduction) instead of React pages.
+| Path | Purpose |
+| :--- | :--- |
+| [`pages/index.tsx`](pages/index.tsx) | Portfolio homepage and YouTube release feed |
+| [`pages/samples-store/`](pages/samples-store) | Sample catalog and checkout confirmation |
+| [`pages/api/`](pages/api) | Payment verification, licensing, and downloads |
+| [`components/`](components) | Portfolio, animation, and store components |
+| [`public/`](public) | Artist imagery, icons, and web app manifest |
 
-## Learn More
+## License
 
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js/) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/deployment) for more details.
+The source code is available under the [MIT License](LICENSE).
